@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-12-08",
   "games": [
     "phonics-run",
     "puzzle",
@@ -105,11 +105,11 @@
       "cells": {
         "eye-catch": [
           "ok",
-          "레슨팩 18단어"
+          "레슨팩 1–10과"
         ],
         "magic-block": [
           "ok",
-          "레슨팩 + 다른 단어"
+          "레슨팩 1–10과"
         ],
         "phonics-match": [
           "part",
@@ -117,7 +117,7 @@
         ],
         "croco": [
           "ok",
-          "레슨팩(레벨 1)"
+          "레슨팩 1–10과"
         ],
         "word-mashup": [
           "na",
@@ -133,11 +133,11 @@
         ],
         "puzzle": [
           "ok",
-          "레슨팩 18단어"
+          "레슨팩 1–10과"
         ],
         "phonics-run": [
           "ok",
-          "레슨팩 27단어"
+          "레슨팩 1–10과"
         ]
       }
     },
@@ -149,11 +149,11 @@
       "cells": {
         "eye-catch": [
           "info",
-          "U1L1 Mm"
+          "Lesson 1–10"
         ],
         "magic-block": [
           "info",
-          "U1L1 Mm"
+          "Lesson 1–10"
         ],
         "phonics-match": [
           "info",
@@ -177,11 +177,11 @@
         ],
         "puzzle": [
           "info",
-          "U1L1 Mm"
+          "Lesson 1–10"
         ],
         "phonics-run": [
           "info",
-          "U1L1 Mm"
+          "Lesson 1–10"
         ]
       }
     },
@@ -192,11 +192,11 @@
       "cells": {
         "eye-catch": [
           "ok",
-          "그림 수 6단계"
+          "레슨마다 그림 수 6단계"
         ],
         "magic-block": [
           "ok",
-          "탑·단서 6단계"
+          "레슨마다 탑·단서 6단계"
         ],
         "phonics-match": [
           "ok",
@@ -220,11 +220,11 @@
         ],
         "puzzle": [
           "ok",
-          "조각 수 6단계"
+          "레슨마다 조각 6단계"
         ],
         "phonics-run": [
           "ok",
-          "5월드 자동"
+          "레슨마다 5월드"
         ]
       }
     },

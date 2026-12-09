@@ -4,8 +4,8 @@ title: Phonics Run
 title_ko: 파닉스 런
 tagline: 타타와 하늘섬을 달리며 m 그림만 먹고, 문 앞에서 단어를 말해요
 players: 1인
-skill: m 첫소리 판별(그림 듣고 먹기·뛰어넘기) + "/m/ /m/ 단어" 듣기 + 단어 말하기
-scope: FPR K U1L1 Mm · 레슨팩 m 단어 18개 + 다른 소리 그림 9개(함정)
+skill: 레슨 소리 판별(그림 듣고 먹기·뛰어넘기) + "음가 음가 단어" 듣기 + 단어 말하기 — m부터 d까지
+scope: FPR K Lesson 1–10(m a s t p n i c f d) · 레슨팩 L1–L10 목표 소리 단어 + 다른 소리 그림(함정)
 stack: Vanilla JS ES 모듈(빌드 없음) + three.js r180
 repo: https://github.com/jinilee-hue/Phonics-Run
 url: https://jinilee-hue.github.io/Phonics-Run/

@@ -4,8 +4,8 @@ title: Magic Block
 title_ko: 매직 블록
 tagline: 친구와 번갈아 m 블럭을 빼고 그 단어를 소리 내어 읽는 3D 젠가
 players: 2인
-skill: 첫글자 m 단어 고르기(같은 운의 다른 첫소리 단어와 구별) + 튜터를 따라 단어 말하기
-scope: FPR K U1L1 Mm · 레슨팩 m단어 18개 + m 없는 단어 26개(레슨팩 9개 포함)
+skill: 레슨 소리 단어 고르기(같은 운의 다른 단어와 구별) + 튜터를 따라 단어 말하기 — m부터 d까지
+scope: FPR K Lesson 1–10(m a s t p n i c f d) · 레슨팩 L1–L10 목표 소리 단어 + 그 소리가 없는 단어 26개
 stack: Vite + TypeScript + three.js + cannon-es (기기 안 인식 transformers.js whisper-tiny.en)
 repo: https://github.com/jinilee-hue/Magic-Block
 url: https://jinilee-hue.github.io/Magic-Block/

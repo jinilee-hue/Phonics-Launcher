@@ -4,8 +4,8 @@ title: Eye Catch
 title_ko: 아이캐치
 tagline: 두 카드에 함께 있는 그림을 먼저 찾아 버튼을 누르고 말하는 게임
 players: 2인
-skill: 첫소리 m 단어(FP.K.U1L1) 그림 보고 단어 말하기
-scope: FPR K U1L1 Mm · 레슨팩 FP.K.U1L1 m단어 18개
+skill: 레슨 소리 단어 그림 보고 단어 말하기 — m부터 d까지
+scope: FPR K Lesson 1–10(m a s t p n i c f d) · 레슨팩 L1–L10 목표 소리 단어(단어가 적은 레슨은 앞 레슨 복습 단어로 카드 채움)
 stack: Vanilla JS + three.js r186 (빌드 없음)
 repo: https://github.com/jinilee-hue/Eye-Catch
 url: https://jinilee-hue.github.io/Eye-Catch/
