@@ -5,11 +5,11 @@ title_ko: 파닉스 매치
 tagline: 같은 그림 3개를 맞추고 첫소리와 단어를 따라 말해 코인 모으기
 players: 1인
 skill: 첫소리+단어 듣고 따라 말하기(/m/ /m/ monkey), 글자와 소리 연결
-scope: FPR K 전체(Unit 1–6 첫소리) · 동물·사물·과일 3주제, 교재 단어와 공식 녹음
+scope: FPR K 전체(Unit 1–6 첫소리) · 동물·사물·과일 3주제, 교재 단어와 공식 녹음 · 유닛 링크 `?unit=1|2`(콘스텔라 단원 전체)
 stack: Vite + TypeScript (DOM·CSS·Canvas 2D, 기기 안 인식 transformers.js whisper-tiny.en)
 repo: https://github.com/jinilee-hue/Phonics-Match
 url: https://jinilee-hue.github.io/Phonics-Match/
-updated: 2026-11-27
+updated: 2026-12-11
 ---
 
 # Phonics Match TRD
@@ -79,6 +79,7 @@ updated: 2026-11-27
 
 - 레벨은 고르지 않는다. PLAY는 테마별 도달 레벨부터 이어 한다. 깨면 다음 레벨, 못 깨면 같은 레벨, 두 번 연속 못 깨면 한 칸 아래(유닛 첫 레벨 밑으로는 안 내려감, 2026-11-22).
 - **유닛 안 6단계** — 다음 유닛은 다시 쉽게 시작한다(`animals.ts`).
+- **유닛 링크 `?unit=N`**(2026-12-11, 콘스텔라 'G-Learning · Phonics Match · Unit 1/2' — 단원 전체에 매핑): 그 유닛 안에서 시작한다. 이 링크로 하던 레벨 → 저장된 레벨이 유닛 안이면 그 레벨 → 아니면 유닛 첫 레벨(Unit 1 = 1, Unit 2 = 7). 링크를 다시 열면 늘 그 유닛 안에서 시작한다. Fruit는 유닛 보드가 없어 원래 레벨을 쓴다.
 
 | 단계 | 그림 종류 | 이동 | 거품에 갇힌 그림 |
 |---|---|---|---|
@@ -120,7 +121,8 @@ updated: 2026-11-27
 ## 6. 튜터·음성·발음 판정
 - **튜터**: 학사모를 쓴 노란 털뭉치다. 2D 그림에 캔버스로 입을 그린다(`ui/tutor.ts`, `ui/mouth.ts`, Rhubarb 입모양).
   - 미리보기로 `?tutor=3d`를 붙이면 3D 튜터(`public/t3d`, three.js iframe)가 나온다. 아이템도 3D로 입고 드래그로 돌릴 수 있다.
-- **튜터 음성**: 대사 32줄 × 영어·한국어. `voice.json` 기준 엔진은 `phonics-api`, 목소리는 `en-US-AvaMultilingualNeural`이다. 높이·빠르기를 'aiden'에 맞췄다(EN ×1.109/×1.035, KO ×1.030/×1.169). 기본 언어는 한국어다(`core/lang.ts:5`).
+- **튜터 음성**: 대사 32줄 × 영어·한국어. `voice.json` 기준 엔진은 `phonics-api`, 영어 목소리는 `en-US-AvaMultilingualNeural`이다. 높이·빠르기를 'aiden'에 맞췄다(EN ×1.109/×1.035). 한국어는 ko-KR-SunHi HD 목소리(+5%, 2026-12-02 — Ava가 한국어를 영어 억양으로 읽어서 바꿈, Whisper로 되읽어 확인). howto2·jump는 부드러운 말투(~해 볼까?)로 다시 썼다. 기본 언어는 한국어다(`core/lang.ts:5`).
+- **칭찬은 중요한 순간에만**(2026-12-02, 사용자 "게임 중간에 독려를 너무 많이 하는것도 학습에 방해"): 첫 성공과 연속 3번째 성공마다(1·3·6·9…). 다른 성공은 효과음·단어 음성·연출만.
 - **배경음악**: `tools/make_bgm.py`로 만든 'bubble pop'(E♭, 128 BPM, 30초)이다.
 - **발음 판정**(`core/listen.ts`)
   1. 기기에 키가 있으면 phonics-api `/v1/speech/analyze`로 보낸다(녹음은 저장하지 않음). `PhonicsAPI.judge`가 단어를 판 위 다른 단어 및 같은 글자 단어와 비교한다(`core/apiCheck.ts`).
@@ -129,6 +131,7 @@ updated: 2026-11-27
      - 그 밖 → 시도로 치지 않고 다시 읽어 줌
   2. 키가 없거나 오프라인·혼잡·6초 초과면 기기 안 whisper-tiny.en이 판정한다. 기준값은 RULE gap 6 / rgap 2 / minT −7.5 / maxNo 0.5이고, `lastPart.ts`로 끝부분을 한 번 더 본다.
   3. 옆 사람 말처럼 단어와 거리가 먼 소리는 시도로 치지 않는다(`triedWord`).
+  - 너그러운 판정(2026-12-09, 사용자 "아이들이 발음이 부정확할수도 있어서 판정 너무 까다롭게 하지마"): 아이·한국어 화자에게 흔한 f~s · f~p · f~th · v~b · v~dh · b~dh · s~th · z~s를 가까운 소리로 친다(`vendor/phonics-api.js`, 키트와 같은 목록).
   4. whisper가 30초가 지나도 로딩 중이거나 오류이면 'nomic'으로 처리하고 코인을 주지 않는다.
 - **키 관리**: 타이틀 왼쪽 위 열쇠 버튼으로 교사가 입력한다. 코드와 repo에는 넣지 않는다. 점 색은 초록 = 서버, 회색 = 기기 안 판정이다. `?debug`를 붙이면 시도별 결과가 화면에 표시된다.
 
@@ -172,6 +175,7 @@ updated: 2026-11-27
 - **실행**: `npm ci` 후 `npm run dev`(포트 5197 strictPort). `?tutor=3d`를 개발 서버에서 쓰려면 `../Phonics-Match-3D`를 :5198에 띄워야 한다.
 - **빌드**: `npm run build`(`tsc --noEmit && vite build`, base `./`). `vite preview`의 포트 5198은 3D 서버와 겹친다.
 - **배포**: main에 push하면 `.github/workflows/deploy.yml`(Node 22)이 GitHub Pages에 올린다. 3D를 바꾸면 `sh tools/sync_t3d.sh`로 복사한 뒤 커밋한다.
+- **유닛 링크**: `?unit=1|2`(4절).
 - **테스트 URL**: `?fake=1` `?seed=` `?log=1` `?level=` `?play` `?theme=` `?tutor=3d` `?t3d=` `?debug`
 
 ## 9. 에셋·생성 파이프라인
@@ -193,7 +197,7 @@ updated: 2026-11-27
 ## 10. 저장 데이터
 | localStorage 키 | 내용 | 위치 |
 |---|---|---|
-| `pm-save-v1` | `{coins, level(동물), best{레벨: 별}, owned[], worn{slot: id}, theme, levels{테마: 레벨}}` | `core/store.ts:2` |
+| `pm-save-v1` | `{coins, level(동물), best{레벨: 별}, owned[], worn{slot: id}, theme, levels{테마: 레벨}, unitAt{'테마:유닛': 레벨}}` — `unitAt`은 유닛 링크가 이어 할 레벨(2026-12-11) | `core/store.ts:2` |
 | `pm-lang` | `'ko'`(기본) / `'en'` | `core/lang.ts:4` |
 | `pm-settings-v1` | `{volume, music, sfx}` (music·sfx는 항상 켜짐으로 덮어씀) | `core/audio.ts:20` |
 | `phonics_api_key` | phonics-api 키(교사가 입력, 값은 문서에 적지 않음) | `vendor/phonics-api.js` |
@@ -234,5 +238,7 @@ updated: 2026-11-27
 - **[낮음]** 타이틀 나가기가 새 탭에서는 아무 반응이 없다.
 - **[낮음]** 3D 튜터는 미리보기 전용(`?tutor=3d`)이고, 헤드폰 아이템은 3D에서만 보인다.
 - [반영] README에 실행·규칙·테마와 레벨·미션·저장·말하기 판정·힌트·언어를 채웠다(2026-11-22).
+- [반영] 한국어 목소리 SunHi HD, 칭찬은 중요한 순간에만(2026-12-02). 너그러운 발음 판정(2026-12-09).
+- [반영] 유닛 링크 `?unit=1|2`(2026-12-11) — 콘스텔라에 Unit 1·2를 단원 전체로 등록했다.
 - [반영] 첫 판 설명(2026-11-22): 처음 PLAY를 눌러도 데모 설명(손이 실제로 맞추고 말하기까지)이 먼저 나온다. SKIP 있음, 같은 방문의 다음 판부터 생략.
 - [반영] 게임 레벨(2026-11-22): 유닛 안 6단계가 실제로 어려워진다 — 그림 종류 4 → 5, 이동이 줄고, 5단계부터 거품에 갇힌 그림. 두 번 연속 못 깨면 한 칸 아래.

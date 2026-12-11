@@ -4,12 +4,12 @@ title: Toy Catch
 title_ko: 토이캐치
 tagline: 첫소리를 듣고 그 소리로 시작하는 인형을 집게로 뽑아요
 players: 1인
-skill: 첫소리 m·a·s·t 듣고 그 소리로 시작하는 단어(인형) 고르기 — 말하기 없음
-scope: FPR K Unit 1 첫소리 m·a·s·t(오답 c·d·f) · 게임에 직접 넣은 인형 단어
+skill: 첫소리 듣고 그 소리로 시작하는 단어(인형) 고르기 — 기본 m·a·s·t, 유닛 링크로 Unit 1 m·a·s·t·p · Unit 2 i·c·f·d — 말하기 없음
+scope: FPR K Unit 1–2 · 기본 m·a·s·t(오답 c·d·f) · `?unit=1` m·a·s·t·p · `?unit=2` i·c·f·d(오답 Unit 1 인형) · 게임에 직접 넣은 동물 인형 13종
 stack: Vanilla JS + three.js r186(IIFE 번들, 빌드 없음)
 repo: https://github.com/jinilee-hue/Toy-Catch
 url: https://jinilee-hue.github.io/Toy-Catch/
-updated: 2026-11-27
+updated: 2026-12-11
 ---
 
 # Toy Catch TRD
@@ -17,7 +17,7 @@ updated: 2026-11-27
 ## 1. 개요
 - 목적: 3D 인형뽑기 기계로 첫소리 듣고 찾기를 연습한다. 목표 음가(/m/)를 듣고, 그 소리로 시작하는 인형을 집게로 뽑는다.
 - 대상: 5~7세 한국 유치원생. 콘텐츠·화면 글자는 영어, 안내 음성만 EN/한 선택.
-- 학습 목표: 첫소리 변별(FPR K Unit 1의 m·a·s·t). 오답 인형(c·d·f)으로 다른 첫소리와 구별한다. 아이가 말하는 단계는 없다.
+- 학습 목표: 첫소리 변별. 기본 주소는 FPR K Unit 1의 m·a·s·t, 유닛 링크는 Unit 1(m·a·s·t·p)·Unit 2(i·c·f·d)(2026-12-11). 오답 인형으로 다른 첫소리와 구별한다. 아이가 말하는 단계는 없다.
 - 플레이 인원: 1인. 2인·학급 모드 없음.
 - 한 판 시간: 4라운드, 약 2~4분(추정 — 집게 동작과 정답 연출 시간으로 계산, 실측 아님). 실패가 많으면 코인이 떨어져 더 일찍 끝난다.
 
@@ -35,15 +35,26 @@ updated: 2026-11-27
 ## 3. 콘텐츠·데이터
 | 구분 | 단어 | 개수 |
 |---|---|---|
-| 목표 첫소리 | m · a · s · t | 4 |
+| 목표 첫소리 | 기본 m · a · s · t | 4 |
 | 정답 인형 | monkey, mouse(m) · ant(a) · seal(s) · turkey, turtle(t) | 6 |
 | 오답 인형(목표로 안 나옴) | cat, cow(c) · dog, duck(d) · fish(f) | 5 |
 
-- 데이터 위치: `js/game.js:19-21`에 하드코딩(`LETTERS`, `POOL`, `OTHERS`). 레슨팩·엑셀은 쓰지 않는다.
-- 한 판 배치(`setupPlushes`, `:765-777`): 6자리(뒷줄 선반 3 + 앞줄 볼풀 3, 지그재그) = m·a·s·t 각 1마리 + c/d/f 최소 1마리 + 나머지 1마리.
-- 인형 그림: 사용자 제공 11종(`assets/img/friends/*.webp`, `js/friends-art.js`). 옷·모자에 첫 글자가 크게 찍혀 있다(예: monkey의 M).
-- p 그림이 없어 p 라운드는 뺐다(사용자 결정). 다루는 범위는 Lesson 1만이 아니라 Lesson 1–4다.
-- 다른 레슨 추가: 인형마다 그림 → 3D·회전 장면·포즈 파이프라인(9절)과 `POOL`/`OTHERS`, `build_voice.py` `WORDS` 수정이 필요해 비용이 크다. 레슨 선택 기능은 없다.
+유닛 링크(`?unit=N`, 2026-12-11 — 콘스텔라 과별 연결용):
+
+| 주소 | 목표 첫소리 | 정답 인형 | 오답 인형 |
+|---|---|---|---|
+| `?unit=1` | m · a · s · t · p(한 판에 다섯 중 넷) | 기본 6마리 + puppy(p) | cat, cow, dog, duck, fish |
+| `?unit=2` | i · c · f · d(매 판 넷 다) | iguana(i) · cat, cow(c) · fish(f) · dog, duck(d) | Unit 1 인형 6마리 |
+| unit 없음 | m · a · s · t | 위 기본 표 | 위 기본 표 |
+
+- Unit 2에 n이 없다: 인형은 동물만 쓰는데(사용자 2026-12-11 "동물로 할건데 nut는 동물이 아니잖아") FPR K에 n으로 시작하는 동물이 없다. 만들었던 nut 인형은 뺐다. Phonics Match의 Unit 2 동물 보드와 같다.
+
+- 데이터 위치: `js/game.js`에 하드코딩(`LETTERS`, `POOL`, `OTHERS`, 유닛별 `UNIT_SET`). 레슨팩·엑셀은 쓰지 않는다.
+- 한 판 배치(`setupPlushes`): 6자리(뒷줄 선반 3 + 앞줄 볼풀 3, 지그재그) = 그 판의 목표 소리 4개 각 1마리 + 오답 최소 1마리 + 나머지 1마리.
+- 인형 그림: 13종(`assets/img/friends/*.webp`, `js/friends-art.js`) — 사용자 제공 11종 + puppy·iguana(2026-12-11). iguana는 사용자가 준 6방향 캐릭터 시트로 다시 만들고 시그니처 포즈를 붙였다. 옷·모자에 첫 글자가 크게 찍혀 있다(예: monkey의 M).
+- 기본 주소는 p 라운드가 없다(예전엔 p 그림이 없어 뺐다, 사용자 결정). p는 `?unit=1`에서 puppy로 나온다.
+- 다른 유닛 추가: 인형마다 그림 → 3D·회전 장면·포즈 파이프라인(9절)과 `UNIT_SET`, `build_voice.py` `WORDS` 수정이 필요해 비용이 크다. 화면에서 레슨·유닛을 고르는 기능은 없고, 주소(`?unit=N`)로만 정한다.
+- 콘스텔라(2026-12-11): 'GL_Toy Catch'(사용자 등록, In Class, 1~5과, 주소에 unit 없음 = m·a·s·t — 시연용이라 그대로 둔다) · 'GL_Toy Catch Unit 2'(In Class, 6~10과, `?unit=2`).
 
 ## 4. 레벨·난이도
 - 레벨은 고르지 않는다. START는 이 기기에 저장된 레벨부터 이어 한다. 별 2개 이상이면 다음 판 +1, 아니면 같은 레벨, 두 판 연속이면 −1(`claw-level`, 2026-11-22).
@@ -74,7 +85,8 @@ updated: 2026-11-27
 
 ## 6. 튜터·음성·발음 판정
 - 튜터: 화면에 보이는 튜터 캐릭터는 없다. 안내는 음성과 장갑 손 힌트로 한다. 인형들이 반응(환호, 고개 젓기, 포즈)한다.
-- 안내 음성: `tools/build_voice.py` 기본 엔진 phonics-api TTS — Azure en-US-AvaMultilingualNeural을 'aiden' 목소리에 맞춰 조정(2026-11-20 통일). 공용 대사는 Magic Block·Croco에서 가져온다. 예전 회사 TTS는 `--engine qwen`.
+- 안내 음성: `tools/build_voice.py` 기본 엔진 phonics-api TTS — 영어는 Azure en-US-AvaMultilingualNeural을 'aiden' 목소리에 맞춰 조정(2026-11-20 통일), 한국어는 ko-KR-SunHi HD 목소리(+5%, 2026-12-02 — Ava가 한국어를 영어 억양으로 읽어서 바꿈, 전부 Whisper로 되읽어 확인). 공용 대사는 Magic Block·Croco에서 가져온다. 예전 회사 TTS는 `--engine qwen`.
+- 칭찬은 중요한 순간에만(2026-12-02, 사용자 "게임 중간에 독려를 너무 많이 하는것도 학습에 방해"): 첫 성공과 연속 3번째 성공마다(1·3·6·9…). 놓치면 다시 센다. 다른 성공은 효과음·단어 음성·연출만.
 - 단어·음가 음성: 공식 FPR K 녹음(Phonics Match에서 다듬은 것). monkey·mouse는 레슨팩 `FP.K.U1L1`, turkey는 Phonics Island의 L4 파일.
 - 발음 판정: 없다. 마이크·음성 인식을 쓰지 않는다. phonics-api는 대사 음성을 만들 때만 쓴다.
 - 목표 음가 다시 듣기: 상단 스피커 버튼(`#tgSnd`, `index.html:104`).
@@ -106,13 +118,14 @@ updated: 2026-11-27
 
 - 실행: `python3 tools/serve.py 5231`(no-cache 서버) → http://127.0.0.1:5231/, 또는 `index.html` 직접 열기. `실행.command`는 없다.
 - 배포: 공개 저장소, GitHub Pages(main `/`). push가 곧 배포. `design/sheets`·`art`·`turntable` 등 원본은 git에서 뺀다.
-- URL 옵션: `?sec=N` `?order=` `?kinds=` `?nohint` `?joyhint=` `?nospin` `?flat` `?puff` `?sat=` `?pr=1` 등(비교·테스트용).
+- URL 옵션: `?unit=1|2`(유닛 링크, 3절) · `?sec=N` `?order=` `?kinds=` `?nohint` `?joyhint=` `?nospin` `?flat` `?puff` `?sat=` `?pr=1` 등(비교·테스트용).
 
 ## 9. 에셋·생성 파이프라인
 | 에셋 | 스크립트 | 실행 |
 |---|---|---|
 | 배경·로고·인형 그림·음표 | `tools/import_art.py` | `uv run --with pillow --with numpy --with scipy python tools/import_art.py [--friends --only <kind>] [--notes]`(다운로드 폴더에서 이름으로만) |
 | 그림 없는 인형(오리) | `tools/sheet_front.py` | 캐릭터 시트 정면 → 로컬 Real-ESRGAN ×4 → 배경 제거 |
+| 6방향 시트로 만든 인형(iguana, 2026-12-11) | `tools/sheet_views.py` | 시트의 앞·옆·뒤를 잘라 회전 장면 4방향 + 게임 그림 → `make_3d.py` |
 | 3D 형상 | `tools/make_3d.py`(+ `tsg_mesh.py` TripoSG, `mv_views.py` MV-Adapter, 모두 로컬) | `~/dev/tools/TripoSR/.venv/bin/python tools/make_3d.py --only <kind>` |
 | 360° 회전 장면·포즈 프레임 | `tools/spin_frames.py`, `gif3d.py`, `turntable_parts.py`, `turntable_limb.py`(SAM 2.1 로컬) | 사용자 GIF·모션 그림(`design/`, git 제외)에서 생성 |
 | 관절·부위·눈 | `tools/rig.py`, `parts_sam.py`, `eyes.py` | 3D 형상을 다시 만든 뒤 실행 |
@@ -149,7 +162,8 @@ updated: 2026-11-27
 - [높음] 1라운드에서 코인 8개를 다 쓰면 a·s·t를 보지 못하고 끝난다. 결과를 좌우하는 것이 소리 판단보다 조준(운동 기술)이다.
 - [중간] 정답 인형이 빠지면서 라운드가 갈수록 쉬워진다(6마리 → 3마리).
 - [중간] 별은 뽑은 개수만 본다. 7번 이하로 놓치면 누구나 별 3개라 정확도가 드러나지 않는다.
-- [중간] 소리가 m·a·s·t 넷으로 고정이다. 새 레슨을 넣으려면 인형마다 3D 파이프라인을 거쳐야 한다.
+- [반영] 유닛 링크(2026-12-11): `?unit=1` m·a·s·t·p, `?unit=2` i·c·f·d(동물 인형만, n 없음). 주소에 unit이 없으면 m·a·s·t 그대로. 새 유닛을 넣으려면 여전히 인형마다 3D 파이프라인을 거쳐야 한다.
+- [낮음] 떠다니는 타이틀 글자 동전은 유닛과 상관없이 m·a·s·t를 보여 준다.
 - [반영] 손을 놓으면 매 라운드 8초 뒤 목표 소리와 장갑 손 안내가 다시 나온다(15초마다, 2026-11-22).
 - [낮음] 오답 횟수 `G.tries`는 세기만 하고 쓰지 않는다(`:1413`).
 - [반영] README와 `game.js` 머리 주석을 코드에 맞췄다(2026-11-22): 코인 규칙, 배너, 8비트 BGM, 매 라운드 안내, 언어 토글.
