@@ -5,7 +5,7 @@ title_ko: 토이캐치
 tagline: 첫소리를 듣고 그 소리로 시작하는 인형을 집게로 뽑아요
 players: 1인
 skill: 첫소리 듣고 그 소리로 시작하는 단어(인형) 고르기 — 기본 m·a·s·t, 유닛 링크로 Unit 1 m·a·s·t·p · Unit 2 i·c·f·d — 말하기 없음
-scope: FPR K Unit 1–2 · 기본 m·a·s·t(오답 c·d·f) · `?unit=1` m·a·s·t·p · `?unit=2` i·c·f·d(오답 Unit 1 인형) · 게임에 직접 넣은 동물 인형 13종
+scope: FPR K Unit 1–2 · 기본 m·a·s·t(오답 c·d·f) · Unit 1 링크 m·a·s·t·p · Unit 2 링크 i·c·f·d(오답 Unit 1 인형) · 게임에 직접 넣은 동물 인형 13종
 stack: Vanilla JS + three.js r186(IIFE 번들, 빌드 없음)
 repo: https://github.com/jinilee-hue/Toy-Catch
 url: https://jinilee-hue.github.io/Toy-Catch/

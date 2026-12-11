@@ -9,6 +9,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 ORDER = ['phonics-run', 'puzzle', 'eye-catch', 'toy-catch', 'croco', 'phonics-match', 'magic-block', 'ring-ding-dong', 'word-mashup']
 # newest game first (user 2026-11-24 "최근에 만든게 제일 리스트 위로 오게"): a new game goes at the FRONT of ORDER and of
 # audit.json "games". Cards are numbered 01… in this order, and the featured strip starts with the first one.
+# NEW label: games the person the launcher is reported to has not seen yet (user 2026-12-11: "4개 게임에는 new 라벨 달아줘"
+# — "보고받는 사람"이 아직 안 본 게임). Take an id out once they have seen it.
+NEW = ['phonics-run', 'puzzle', 'eye-catch', 'toy-catch']
 FALLBACK = {   # used until a game's TRD exists
     'eye-catch': ('Eye Catch', '아이캐치', 'https://jinilee-hue.github.io/Eye-Catch/'),
     'magic-block': ('Magic Block', '매직 블록', 'https://jinilee-hue.github.io/Magic-Block/'),
@@ -52,7 +55,7 @@ games = []
 for gid in ORDER:
     f = ROOT / 'trd' / f'{gid}.md'
     t, tk, url = FALLBACK[gid]
-    g = {'id': gid, 'title': t, 'title_ko': tk, 'url': url, 'img': f'img/{gid}.webp', 'html': '', 'toc': [], 'has_trd': False}
+    g = {'id': gid, 'title': t, 'title_ko': tk, 'url': url, 'img': f'img/{gid}.webp', 'html': '', 'toc': [], 'has_trd': False, 'new': gid in NEW}
     if f.exists():
         meta, html, toc = parse(f)
         g.update({k: v for k, v in meta.items() if v and not v.startswith('<')})

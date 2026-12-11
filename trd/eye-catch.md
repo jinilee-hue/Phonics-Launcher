@@ -200,5 +200,5 @@ updated: 2026-12-11
 - [반영] 한국어 튜터 목소리·말투(2026-12-02): ko-KR-SunHi HD +5 %, ~해 볼까? 말투, 한국어 글꼴 다시 자름(6·9장).
 - [낮음] 규칙 설명을 봤는지가 메모리에만 있어서 새로고침할 때마다 다시 나온다(Skip은 있음).
 - [낮음] 상단 시스템 버튼이 4:3 iPad에서 약 44px로 최소 권장 크기 경계다(계산값, 실기기 미확인).
-- [낮음] README가 아직 일부 낡았다(2026-12-11 확인). 튜터 대사를 사내 TTS `qwen-tts` aiden이라고 적었지만 실제는 phonics-api 영어 Ava · 한국어 SunHi HD다(`js/voice.js`, phonics-kit `tts_voice.py`). 배경음악을 D장조 112 BPM이라고 적었지만 실제는 B♭ 144 BPM 스윙이다(`tools/make_bgm.py`). 통과 기준을 0.65라고 적었지만 코드는 1.0·wrongGap 1.3이다. '실행'에 file://이면 그림을 눌러 답한다고 남아 있다(그림 누르기는 2026-11-22에 없앰). WAV 단어 목록에 match가 빠졌다. `tools/build_voice.py` 머리 주석(qwen aiden), `js/game.js`·`js/stt.js` 머리 주석(그림 누르기)도 같은 내용이 남아 있다.
+- [반영] README·주석을 코드에 맞췄다(2026-12-11): 튜터 목소리(phonics-api 영어 Ava · 한국어 SunHi HD +5 %, qwen aiden은 `--engine qwen`으로만), 배경음악(B♭ 144 BPM 스윙, 실행 명령에 pyloudnorm), 통과 기준(okMax 1.0·wrongGap 1.3), 근접음(아이 발음 f~s 등, 서버 'o' = ow), file://(정답만 보여 주고 카드 없음), WAV 목록에 match, 마이크(앞소리에서만 튜터 목소리를 뺌, 다시 들을 때 0.25초 쉼), 칭찬은 중요한 순간에만, `?lesson=N`(+`&step=K`), 맞힌 그림·카드 뒷면·덱 뒤 빛의 옛 문장 정리. 머리 주석: `js/game.js`·`js/stt.js`(그림 누르기·whisper만 판정), `js/card3d.js`(노란 타일·금색 뒷면), `js/mic.js`, `tools/build_voice.py`(qwen aiden·WAV 목록).
 - 코드에 TODO/FIXME는 없다.

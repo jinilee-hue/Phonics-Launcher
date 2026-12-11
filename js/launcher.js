@@ -6,6 +6,8 @@
   const $ = s => document.querySelector(s);
   const byId = Object.fromEntries(G.map(g => [g.id, g]));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // NEW label: games the person this is reported to hasn't seen yet (tools/build.py NEW, user 2026-12-11)
+  const NEW_TAG = '<span class="new">NEW</span>';
   const ICON = {
     play: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg>',
     doc: '<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
@@ -35,7 +37,7 @@
       const CR = A.criteria.filter(c => !c.info);          // info rows (학습 단위) are for reading, not scored
       const okN = CR.filter(c => (c.cells[g.id] || [])[0] === 'ok').length, all = CR.filter(c => (c.cells[g.id] || [])[0] !== 'na').length;
       return `<article class="card">
-        <div class="shot"><img src="${esc(g.img)}" alt="${esc(g.title)} 타이틀 화면" loading="lazy"><span class="num">${String(i + 1).padStart(2, '0')}</span></div>
+        <div class="shot"><img src="${esc(g.img)}" alt="${esc(g.title)} 타이틀 화면" loading="lazy"><span class="num">${String(i + 1).padStart(2, '0')}</span>${g.new ? NEW_TAG : ''}</div>
         <div class="card-body">
           <h3>${esc(g.title)}<small>${esc(g.title_ko)}</small></h3>
           <p class="tagline">${esc(g.tagline || '')}</p>
@@ -70,7 +72,7 @@
     const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     let cur = 0, timer = 0, hold = false;
     $('#allN').textContent = `${G.length}개 · TRD ${G.filter(g => g.has_trd).length}/${G.length} · 점검 ${A.updated}`;
-    $('#strip').innerHTML = G.map((g, i) => `<button data-i="${i}" title="${esc(g.title)}"><img src="${esc(g.img)}" alt="${esc(g.title)}"><span class="bar"></span></button>`).join('');
+    $('#strip').innerHTML = G.map((g, i) => `<button data-i="${i}" title="${esc(g.title)}"><img src="${esc(g.img)}" alt="${esc(g.title)}"><span class="bar"></span>${g.new ? NEW_TAG : ''}</button>`).join('');
     const next = () => { clearTimeout(timer); if (!calm && !hold) timer = setTimeout(() => show(cur + 1), 6000); };
     function show(i) {
       cur = (i + G.length) % G.length;
@@ -78,7 +80,7 @@
       feat.dataset.g = g.id;
       img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
       img.src = g.img; img.alt = g.title;
-      $('#fTitle').textContent = g.title; $('#fKo').textContent = g.title_ko; $('#fLead').textContent = g.tagline || '';
+      $('#fTitle').innerHTML = esc(g.title) + (g.new ? NEW_TAG : ''); $('#fKo').textContent = g.title_ko; $('#fLead').textContent = g.tagline || '';
       $('#fTags').innerHTML = [g.players, g.skill && g.skill.split(/[(—+,]/)[0].trim()].filter(Boolean).map(t => `<span class="tag">${esc(t)}</span>`).join('');
       $('#fPlay').href = g.url;
       $('#fTrd').disabled = !g.has_trd;

@@ -100,6 +100,14 @@ h1 { color: var(--white); }
 .card:hover { transform: translateY(-5px); box-shadow: 0 0 0 2px var(--gc), 0 18px 44px color-mix(in srgb, var(--gc) 35%, transparent); }
 .shot::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, var(--card)); }
 .shot .num { background: color-mix(in srgb, var(--bg) 70%, transparent); color: var(--gc); box-shadow: inset 0 0 0 1px var(--gc); backdrop-filter: blur(6px); z-index: 1; }
+/* NEW label (user 2026-12-11 "4개 게임에는 new 라벨 달아줘" — games the person this is reported to hasn't seen yet): a hot pill
+   beside the card number, on the strip thumbnails and after the featured title */
+.new { display: inline-flex; align-items: center; font: 800 12px/1 var(--head); letter-spacing: .08em; color: var(--white);
+  padding: 6px 9px 4px; border-radius: 999px; background: linear-gradient(90deg, var(--cta-1), var(--cta-2));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--white) 35%, transparent), 0 4px 14px color-mix(in srgb, var(--cta-2) 55%, transparent); }
+.shot .new { position: absolute; left: 52px; top: 10px; z-index: 1; }
+.strip .new { position: absolute; left: 6px; top: 6px; font-size: 9px; padding: 4px 6px 3px; }
+.feat h2 .new { vertical-align: middle; margin-left: 12px; font-size: 15px; padding: 8px 12px 6px; position: relative; top: -.2em; }
 .card h3 { color: var(--white); }
 .card h3 small { color: var(--ink-3); }
 .tag { background: color-mix(in srgb, var(--white) 8%, transparent); color: var(--ink-2); }
