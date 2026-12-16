@@ -1,6 +1,7 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-16",
   "games": [
+    "block-pop",
     "phonics-run",
     "puzzle",
     "eye-catch",
@@ -17,6 +18,10 @@
       "name": "설명 SKIP",
       "desc": "공통 규칙: 인트로 영상·규칙 설명을 건너뛰는 버튼",
       "cells": {
+        "block-pop": [
+          "ok",
+          "SKIP"
+        ],
         "eye-catch": [
           "ok",
           "SKIP"
@@ -60,6 +65,10 @@
       "name": "말하기 JUMP",
       "desc": "공통 규칙: 말해야 하는 곳마다 건너뛰는 버튼 (Phonics Match 기준)",
       "cells": {
+        "block-pop": [
+          "ok",
+          "JUMP"
+        ],
         "eye-catch": [
           "ok",
           "JUMP"
@@ -103,6 +112,10 @@
       "name": "레슨팩 콘텐츠",
       "desc": "공통 규칙: 단어·그림·음성을 레슨팩에서",
       "cells": {
+        "block-pop": [
+          "ok",
+          "레슨팩 1–10과"
+        ],
         "eye-catch": [
           "ok",
           "레슨팩 1–10과"
@@ -147,6 +160,10 @@
       "info": true,
       "desc": "FPR K 교재 기준 K 전체 · 유닛 · 레슨 (참고용 — 점수에 세지 않음)",
       "cells": {
+        "block-pop": [
+          "info",
+          "Lesson 1–10"
+        ],
         "eye-catch": [
           "info",
           "Lesson 1–10"
@@ -190,6 +207,10 @@
       "name": "레벨",
       "desc": "고르지 않고 잘하면 자동으로 오르는지, 오를수록 게임이 실제로 어려워지는지",
       "cells": {
+        "block-pop": [
+          "ok",
+          "레슨마다 6단계"
+        ],
         "eye-catch": [
           "ok",
           "레슨마다 그림 수 6단계"
@@ -233,6 +254,10 @@
       "name": "진도 저장",
       "desc": "판이 끝나면 공통 기록 · 레벨은 이어 하기",
       "cells": {
+        "block-pop": [
+          "ok",
+          "표준"
+        ],
         "eye-catch": [
           "ok",
           "표준"
@@ -276,6 +301,10 @@
       "name": "보상",
       "desc": "얻고 잃는 것이 있고, 모은 것을 쓰거나 모아 두는 곳이 있는지 (게임마다 따로)",
       "cells": {
+        "block-pop": [
+          "ok",
+          "별 + 아이템 5종"
+        ],
         "eye-catch": [
           "ok",
           "별 + 카드 → 캐릭터"
@@ -319,6 +348,10 @@
       "name": "발음 판정",
       "desc": "phonics-api 먼저, 안 되면 기기 안 인식(whisper)",
       "cells": {
+        "block-pop": [
+          "ok",
+          "표준"
+        ],
         "eye-catch": [
           "ok",
           "표준"
@@ -362,6 +395,10 @@
       "name": "막힘 없음",
       "desc": "말하기 침묵 → 약 20초 뒤 보상 없이 넘어감 · 손을 놓으면 안내 반복",
       "cells": {
+        "block-pop": [
+          "ok",
+          "표준"
+        ],
         "eye-catch": [
           "ok",
           "표준"
@@ -405,6 +442,10 @@
       "name": "마이크 없을 때",
       "desc": "마이크 거부·없음에서도 진행되는지",
       "cells": {
+        "block-pop": [
+          "ok",
+          "보상 없이 넘어감"
+        ],
         "eye-catch": [
           "ok",
           "보상 없이 넘어감"
@@ -448,6 +489,10 @@
       "name": "혼자 하기",
       "desc": "아이 한 명이 할 수 있는지",
       "cells": {
+        "block-pop": [
+          "ok",
+          "1인"
+        ],
         "eye-catch": [
           "no",
           "2인 전용"
@@ -491,6 +536,10 @@
       "name": "언어 토글",
       "desc": "타이틀에만 · 처음 한국어 · 음성과 말풍선만 바뀜 (화면 글자는 영어)",
       "cells": {
+        "block-pop": [
+          "ok",
+          "표준"
+        ],
         "eye-catch": [
           "ok",
           "표준"
@@ -534,6 +583,10 @@
       "name": "상단 바",
       "desc": "버튼 7.6u, 가장자리 3u (Toy Catch 기준)",
       "cells": {
+        "block-pop": [
+          "ok",
+          "표준"
+        ],
         "eye-catch": [
           "ok",
           "표준"
@@ -577,6 +630,10 @@
       "name": "휴대폰 가로",
       "desc": "휴대폰 가로(높이 500px 이하 터치)에서 배치는 그대로, 조작 버튼 확대(목표 88px·진행 버튼 높이 64)·가장자리 12/14px·간격 8px, 세로로 들면 돌려 달라는 안내(태블릿 제외). 태블릿·PC는 그대로(2026-11-27)",
       "cells": {
+        "block-pop": [
+          "no",
+          "아직"
+        ],
         "phonics-run": [
           "ok",
           "스틱120·점프88"
@@ -620,6 +677,10 @@
       "name": "문서 최신",
       "desc": "코드와 문서가 맞는지",
       "cells": {
+        "block-pop": [
+          "ok",
+          "최신"
+        ],
         "eye-catch": [
           "ok",
           "최신"
