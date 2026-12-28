@@ -202,4 +202,5 @@ updated: 2026-12-11
 - [낮음] 상단 시스템 버튼이 4:3 iPad에서 약 44px로 최소 권장 크기 경계다(계산값, 실기기 미확인).
 - [반영] README·주석을 코드에 맞췄다(2026-12-11): 튜터 목소리(phonics-api 영어 Ava · 한국어 SunHi HD +5 %, qwen aiden은 `--engine qwen`으로만), 배경음악(B♭ 144 BPM 스윙, 실행 명령에 pyloudnorm), 통과 기준(okMax 1.0·wrongGap 1.3), 근접음(아이 발음 f~s 등, 서버 'o' = ow), file://(정답만 보여 주고 카드 없음), WAV 목록에 match, 마이크(앞소리에서만 튜터 목소리를 뺌, 다시 들을 때 0.25초 쉼), 칭찬은 중요한 순간에만, `?lesson=N`(+`&step=K`), 맞힌 그림·카드 뒷면·덱 뒤 빛의 옛 문장 정리. 머리 주석: `js/game.js`·`js/stt.js`(그림 누르기·whisper만 판정), `js/card3d.js`(노란 타일·금색 뒷면), `js/mic.js`, `tools/build_voice.py`(qwen aiden·WAV 목록).
 - [반영] 로고 아래 배지를 'LEVEL n · Xx'로(2026-12-28): 'LESSON n'을 뺐다. Magic Block도 같은 날 같은 방식(Croco Phonics의 'Level 1 Mm').
+- [반영] 배지를 로고에서 띄웠다(2026-12-28, 사용자: "로고와 너무 붙어있는거 아닌지" → "다 맞추고"): 로고 테두리에 닿아 있던 것(−1px)을 PC 8px(720 높이 기준, 화면에 비례)·폰 가로 6px로. Magic Block·Croco Phonics도 같은 간격.
 - 코드에 TODO/FIXME는 없다.
